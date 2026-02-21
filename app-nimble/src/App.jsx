@@ -1,7 +1,5 @@
 import { useState } from 'react'
 import { useEffect } from 'react'
-//import reactLogo from './assets/react.svg'
-//import viteLogo from '/vite.svg'
 import logoNimble from './assets/nimble.png'
 import './App.css'
 
@@ -44,8 +42,6 @@ function App() {
 
       const data = await response.json();
 
-      //console.log("Data recibida:", JSON.stringify(data[0]));
-
       if (Array.isArray(data)) {
         setJobs(data);
       } else {
@@ -77,12 +73,15 @@ function App() {
     }
     const body = {
       uuid: usuario.uuid,
+      applicationId: usuario.applicationId,
       jobId: jobId,
       candidateId: usuario.candidateId,
       repoUrl: repoUrls[jobId],
     };
+    console.log("Body objeto ", body);
+    console.log("Body json ", JSON.stringify(body, null, 2));
 
-    fetch(`/api/candidate/apply-to-job`, {
+    fetch("/api/candidate/apply-to-job", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -91,10 +90,11 @@ function App() {
     })
       .then((response) => response.json())
       .then((data) => {
+        //console.log("Respuesta del POST ", data);
         if (data.ok) {
           alert("Postulación enviada correctamente 🚀");
         } else {
-          alert("Hubo un error");
+          alert("Hubo un error " );
         }
       })
       .catch((error) => {
